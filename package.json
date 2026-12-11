@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-error-budget-notebook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Error budget notebook: a measurement with its uncertainty, and which contribution dominates, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
