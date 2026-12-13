@@ -19,7 +19,7 @@ test("the statistics of a set of repeats", () => {
 test("statistics refuse bad input", () => {
   assert.equal(B.stats([]).ok, false);
   assert.equal(B.stats([1, "x"]).ok, false);
-  assert.match(B.stats([1, NaN]).reason, /Reading 2/);
+  assert.match(B.stats([1, NaN]).reason, /القراءة 2/);
 });
 
 test("the budget splits into instrument and spread", () => {

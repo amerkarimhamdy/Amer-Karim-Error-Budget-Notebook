@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Error Budget Notebook</title>
+<title>عامر كريم — دفتر ميزانية الخطأ | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff;--good:#4ade80;--bad:#ff8a8a}
 *{box-sizing:border-box}
@@ -33,33 +33,34 @@ footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-s
 </head>
 <body>
 <header>
-  <h1>Error Budget Notebook</h1>
-  <p>Type the readings you took and the smallest division of the instrument. The page shows the value with its uncertainty, and which part of the uncertainty dominates: the instrument, or the spread of your repeats. Built by Amer Karim for Thanawiya physics practicals.</p>
+  <h1>دفتر ميزانية الخطأ</h1>
+  <p>اكتب القراءات التي أخذتها وأصغر تدريج في الأداة. وتعرض الصفحة القيمة مع خطئها، وأي جزء من الخطأ هو الغالب: الأداة أم انتشار تكراراتك. إعداد المهندس عامر كريم لعملي الفيزياء في الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Your measurement</h2>
-    <p class="hint">Readings separated by spaces or commas. The smallest division is the least count of the instrument, for example 0.1 for a millimetre rule read in centimetres.</p>
+    <h2>١. قياسك</h2>
+    <p class="hint">القراءات مفصولة بمسافات أو فاصلات. وأصغر تدريج هو أقل عدد تقرأه الأداة، مثل <span class="ltr">0.1</span> لمسطرة المليمتر إذا قرأت بالسنتيمتر.</p>
     <div class="row">
-      <label>Readings<input id="rd" class="wide" type="text" value="4.7, 4.8, 4.7, 4.8, 4.7"></label>
-      <label>Smallest division<input id="lc" type="number" step="any" value="0.1"></label>
-      <button id="btnGo">Build the budget</button>
+      <label>القراءات<input id="rd" class="wide" type="text" value="4.7, 4.8, 4.7, 4.8, 4.7"></label>
+      <label>أصغر تدريج<input id="lc" type="number" step="any" value="0.1"></label>
+      <button id="btnGo">ابنِ الميزانية</button>
     </div>
     <div class="out" id="outGo"></div>
   </section>
   <section class="card">
-    <h2>2. Which part dominates, and why it matters</h2>
-    <p class="hint">The total uncertainty combines the two parts in quadrature, so a part that is half the size of the other adds only a little. If the instrument dominates, taking more readings will not help: you need a finer instrument. If the spread dominates, your technique is the limit.</p>
+    <h2>٢. أي جزء هو الغالب، ولماذا يهم</h2>
+    <p class="hint">الخطأ الكلي يجمع الجزأين جمعًا تربيعيًا، فالجزء الذي يساوي نصف الآخر لا يزيد إلا قليلًا. وإذا كانت الأداة هي الغالبة فلن تفيد قراءات أكثر: تحتاج أداة أدق. وإذا كان الانتشار هو الغالب فحدّك هو طريقة قياسك.</p>
     <div class="out" id="outWhy"></div>
   </section>
 </main>
-<footer>Amer Karim · error budget · the school rules: one reading is trusted to half a division, repeats to half their range.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · ميزانية الخطأ · قواعد المدرسة: القراءة الواحدة يُوثق منها بنصف تدريج، والتكرارات بنصف مداها.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
 function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
 function table(el, rows){ var h = '<table>'; for (var i = 0; i < rows.length; i++) h += '<tr><td>' + rows[i][0] + '</td><td>' + rows[i][1] + '</td></tr>'; el.innerHTML = h + '</table>'; }
 function pct(v){ return (v * 100).toFixed(1) + '%'; }
+function partAr(k){ return k === 'instrument' ? 'الأداة' : (k === 'spread of repeats' ? 'انتشار التكرار' : k); }
 $('btnGo').onclick = function(){
   var raw = String($('rd').value).split(/[\s,]+/).filter(function (s) { return s !== ''; });
   var readings = raw.map(Number);
@@ -67,24 +68,24 @@ $('btnGo').onclick = function(){
   if (!b.ok) { fail($('outGo'), b.reason); $('outWhy').innerHTML = ''; return; }
   var shown = BudgetLib.formatResult(b.mean, b.total);
   var rows = [
-    ['Readings', b.n + (b.n === 1 ? ' reading' : ' readings')],
-    ['Mean', b.mean.toFixed(4)],
-    ['Range of the repeats', b.range.toFixed(4)],
-    ['Uncertainty from the instrument (half a division)', b.instrument.toFixed(4)],
-    ['Uncertainty from the spread (half the range)', b.spread.toFixed(4)],
-    ['Total uncertainty', b.total.toFixed(4)],
-    ['The measurement', '<span class="big">' + (shown || '—') + '</span>']
+    ['القراءات', b.n === 1 ? 'قراءة واحدة' : b.n + ' قراءات'],
+    ['المتوسط', b.mean.toFixed(4)],
+    ['مدى التكرارات', b.range.toFixed(4)],
+    ['الخطأ من الأداة (نصف تدريج)', b.instrument.toFixed(4)],
+    ['الخطأ من الانتشار (نصف المدى)', b.spread.toFixed(4)],
+    ['الخطأ الكلي', b.total.toFixed(4)],
+    ['القياس', '<span class="big">' + (shown || '—') + '</span>']
   ];
   table($('outGo'), rows);
   var why = '<table>';
   for (var i = 0; i < b.varianceShare.length; i++) {
     var p = b.varianceShare[i];
-    why += '<tr><td>' + p.name + '</td><td>' + pct(p.share) + ' of the variance<div class="bar"><i style="width:' + (p.share * 100).toFixed(1) + '%"></i></div></td></tr>';
+    why += '<tr><td>' + partAr(p.name) + '</td><td>' + pct(p.share) + ' من التباين<div class="bar"><i style="width:' + (p.share * 100).toFixed(1) + '%"></i></div></td></tr>';
   }
-  why += '<tr><td>Dominant</td><td><b>' + b.dominant + '</b></td></tr>';
-  why += '<tr><td>What to do</td><td>' + (b.dominant === 'instrument'
-    ? 'A finer instrument, or a measurement that uses more of the scale. More repeats will not help much.'
-    : 'Tighter technique and more repeats: the average of more readings shrinks this part.') + '</td></tr>';
+  why += '<tr><td>الغالب</td><td><b>' + partAr(b.dominant) + '</b></td></tr>';
+  why += '<tr><td>ما العمل</td><td>' + (b.dominant === 'instrument'
+    ? 'أداة أدق، أو قياس يستخدم مساحة أكبر من التدريج. والقراءات الأكثر لن تفيد كثيرًا.'
+    : 'طريقة أدق وقراءات أكثر: متوسط قراءات أكثر يقلل هذا الجزء.') + '</td></tr>';
   why += '</table>';
   $('outWhy').innerHTML = why;
 };

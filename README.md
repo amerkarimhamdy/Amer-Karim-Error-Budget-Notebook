@@ -1,5 +1,8 @@
 # Amer Karim — Error Budget Notebook
 
+The page is Arabic throughout: heading, labels, hints, the budget rows, the dominance note and every
+refusal message. Numbers stay Latin, inside left-to-right spans.
+
 Every physics practical asks for a value with its uncertainty, and most students
 write a number with no idea where the uncertainty came from. This page answers
 the question that actually earns the mark: is my measurement limited by the

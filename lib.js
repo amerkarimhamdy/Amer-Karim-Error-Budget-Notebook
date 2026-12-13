@@ -8,9 +8,9 @@
 
   // The plain statistics a school practical needs.
   function stats(readings) {
-    if (!readings || !readings.length) return { ok: false, reason: 'Give at least one reading.' };
+    if (!readings || !readings.length) return { ok: false, reason: 'أعط قراءة واحدة على الأقل.' };
     for (var i = 0; i < readings.length; i++) {
-      if (!fin(readings[i])) return { ok: false, reason: 'Reading ' + (i + 1) + ' is not a number.' };
+      if (!fin(readings[i])) return { ok: false, reason: 'القراءة ' + (i + 1) + ' ليست رقمًا.' };
     }
     var n = readings.length, sum = 0, min = readings[0], max = readings[0];
     for (i = 0; i < n; i++) { sum += readings[i]; if (readings[i] < min) min = readings[i]; if (readings[i] > max) max = readings[i]; }
@@ -25,7 +25,7 @@
   function budget(readings, leastCount) {
     var s = stats(readings);
     if (!s.ok) return s;
-    if (!fin(leastCount) || leastCount <= 0) return { ok: false, reason: 'The smallest division must be a positive number.' };
+    if (!fin(leastCount) || leastCount <= 0) return { ok: false, reason: 'أصغر تدريج يجب أن يكون رقمًا موجبًا.' };
     // one reading can only be trusted to half a division; the mean of repeats is limited by their spread
     var reading = leastCount / 2;
     var spread = s.n > 1 ? s.range / 2 : 0;
